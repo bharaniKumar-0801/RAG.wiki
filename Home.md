@@ -1,71 +1,93 @@
-Welcome to the RAG wiki!
+#  Git Setup for `rag_poc` Project
 
-\
+##  Overview
+This guide documents the complete process of initializing the `rag_poc` Git repository, configuring the remote, creating a working branch, and pushing code to GitHub.
 
-This guide explains how to initialize the \`rag\_poc\` Git repository, set up the remote, create a working branch, and push your code to GitHub — step by step with actual terminal output.
+##  Prerequisites
+- Git installed and configured
+- SSH access to GitHub
+- Existing GitHub repository at:  
+  [`https://github.com/bharaniKumar-0801/RAG`](https://github.com/bharaniKumar-0801/RAG)
 
-\---
+##  Step-by-Step Process
 
-\## 🧰 Prerequisites
+### 1. Verify Existing Remote Configuration
+```bash
+bharani@localhost:~/rag_poc$ git remote -v
+```
+### Output:
 
-Before you begin:
+- origin  git@github.com:bharaniKumar-0801/RAG.git (fetch)
+- origin  git@github.com:bharaniKumar-0801/RAG.git (push)
 
-\- Ensure Git is installed and configured.
-
-\- You have SSH access to GitHub.
-
-\- The remote GitHub repository exists at:
-
-👉 \[\`https://github.com/bharaniKumar-0801/RAG\`\](https://github.com/bharaniKumar-0801/RAG)
-
-\---
-
-\## 🛠️ Step-by-Step Instructions
-
-\### ✅ Step 1: Check Existing Remote
-
-bharani@localhost:~/rag\_poc$ git remote -v
-
-origin git@github.com:bharaniKumar-0801/RAG.git (fetch)
-
-origin git@github.com:bharaniKumar-0801/RAG.git (push)
-
-This shows the current remote repository URL for fetching and pushing. If this is outdated or incorrect, you can safely remove and re-add it in the next step.
-
-bharani@localhost:~/rag\_poc$ git remote remove origin
-
-bharani@localhost:~/rag\_poc$ git init
-
-Reinitialized existing Git repository in /home/bharani/rag\_poc/.git/
-
-This reinitializes the Git repository in the current folder, ensuring Git tracking is properly set up.
-
-bharani@localhost:~/rag\_poc$ git remote add origin git@github.com:bharaniKumar-0801/RAG.git
-
-This command links your local Git repository to the GitHub repository using the SSH URL.
-
-bharani@localhost:~/rag\_poc$ git checkout -b rag\_poc\_branch
-
-Switched to a new branch 'rag\_poc\_branch'
-
-bharani@localhost:~/rag\_poc$ git add .
-
-bharani@localhost:~/rag\_poc$ git commit -m "Add rag\_poc project"
-
-\[rag\_poc\_branch be9070e\] Add rag\_poc project
+Action: Remove existing remote configuration
 
 
+```bash 
+bharani@localhost:~/rag_poc$ git remote remove origin
+```
+### 2. Initialize Git Repository
 
-bharani@localhost:~/rag\_poc$ git push -u origin rag\_poc\_branch
+```bash
+bharani@localhost:~/rag_poc$ git init
+```
+## Output:
 
+Reinitialized existing Git repository in /home/bharani/rag_poc/.git/
 
+### 3. Add New Remote Origin
+bash```
+bharani@localhost:~/rag_poc$ git remote add origin git@github.com:bharaniKumar-0801/RAG.git
+```
 
-Explanation:
+### 4. Create and Switch to New Branch
+bash```
+bharani@localhost:~/rag_poc$ git checkout -b rag_poc_branch
+```
 
-Pushes your local rag\_poc\_branch to GitHub and sets the upstream branch, so future git push/git pull commands work seamlessly.
+## Output:
 
-✅ Final Result
+Switched to a new branch 'rag_poc_branch'
 
-Your branch rag\_poc\_branch is now available on GitHub.
+### 5. Stage Changes
+bash```
+bharani@localhost:~/rag_poc$ git add .
+```
 
-You can create a pull request using the following link:
+### 6. Commit Changes
+
+bash```
+bharani@localhost:~/rag_poc$ git commit -m "Add rag_poc project"
+```
+
+## Output:
+
+[rag_poc_branch be9070e] Add rag_poc project
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ delete mode 100644 intuitiveobjects-rag-api.zip
+ delete mode 100644 intuitiveobjects-rag-ui.zip
+
+### 7. Push to Remote Repository
+bash
+bharani@localhost:~/rag_poc$ git push -u origin rag_poc_branch
+
+## Output:
+
+Enumerating objects: 3, done.
+Counting objects: 100% (3/3), done.
+Delta compression using up to 6 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (2/2), 246 bytes | 246.00 KiB/s, done.
+Total 2 (delta 1), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+
+remote: Create a pull request for 'rag_poc_branch' on GitHub by visiting:
+remote:      https://github.com/bharaniKumar-0801/RAG/pull/new/rag_poc_branch
+
+To github.com:bharaniKumar-0801/RAG.git
+ * [new branch]      rag_poc_branch -> rag_poc_branch
+branch 'rag_poc_branch' set up to track 'origin/rag_poc_branch'.
+✅ Completion
+The branch rag_poc_branch is now successfully pushed to GitHub.
+
+=
